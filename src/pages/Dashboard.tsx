@@ -4,10 +4,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import {
   Brain,
@@ -54,6 +55,7 @@ export default function Dashboard() {
   const [email, setEmail] = useState("");
   const [section, setSection] = useState<Section>("chat");
   const [historyOpen, setHistoryOpen] = useState(true);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState<Memory[]>([]);
   const [searching, setSearching] = useState(false);
@@ -470,48 +472,51 @@ export default function Dashboard() {
             </p>
           </div>
 
-          <Popover>
-            <PopoverTrigger asChild>
-              <button
-                className="flex items-center gap-2 rounded-full border bg-card px-2 py-1.5 hover:bg-accent/10 transition-colors"
-                aria-label="Open profile"
-              >
-                <Avatar className="h-8 w-8">
-                  <AvatarFallback className="bg-hero text-primary-foreground text-xs font-semibold">
-                    {initials || "U"}
-                  </AvatarFallback>
-                </Avatar>
-                <div className="hidden md:block pr-2 text-left leading-tight">
-                  <div className="text-xs font-semibold truncate max-w-[140px]">
-                    {displayName || "User"}
-                  </div>
-                  <div className="text-[10px] text-muted-foreground truncate max-w-[140px]">
-                    {email}
-                  </div>
-                </div>
-                <ChevronDown className="h-3.5 w-3.5 text-muted-foreground hidden md:block" />
-              </button>
-            </PopoverTrigger>
-            <PopoverContent align="end" className="w-96 p-0 max-h-[80vh] overflow-y-auto">
-              <div className="p-4 border-b bg-hero text-primary-foreground rounded-t-md">
-                <div className="flex items-center gap-3">
-                  <Avatar className="h-12 w-12 ring-2 ring-white/30">
-                    <AvatarFallback className="bg-white/20 text-white font-semibold">
+          <button
+            onClick={() => setProfileOpen(true)}
+            className="flex items-center gap-2 rounded-full border bg-card px-2 py-1.5 hover:bg-accent/10 transition-colors"
+            aria-label="Open profile"
+          >
+            <Avatar className="h-8 w-8">
+              <AvatarFallback className="bg-hero text-primary-foreground text-xs font-semibold">
+                {initials || "U"}
+              </AvatarFallback>
+            </Avatar>
+            <div className="hidden md:block pr-2 text-left leading-tight">
+              <div className="text-xs font-semibold truncate max-w-[140px]">
+                {displayName || "User"}
+              </div>
+              <div className="text-[10px] text-muted-foreground truncate max-w-[140px]">
+                {email}
+              </div>
+            </div>
+            <ChevronDown className="h-3.5 w-3.5 text-muted-foreground hidden md:block" />
+          </button>
+
+          <Dialog open={profileOpen} onOpenChange={setProfileOpen}>
+            <DialogContent className="max-w-lg w-full p-0 overflow-hidden">
+              <div className="p-8 bg-hero text-primary-foreground">
+                <DialogHeader>
+                  <DialogTitle className="sr-only">Your Profile</DialogTitle>
+                </DialogHeader>
+                <div className="flex items-center gap-5">
+                  <Avatar className="h-20 w-20 ring-4 ring-white/30 shrink-0">
+                    <AvatarFallback className="bg-white/20 text-white text-2xl font-bold">
                       {initials || "U"}
                     </AvatarFallback>
                   </Avatar>
                   <div className="min-w-0">
-                    <div className="font-display font-semibold truncate">
+                    <div className="font-display text-2xl font-bold truncate">
                       {displayName || "User"}
                     </div>
-                    <div className="text-xs opacity-80 truncate">{email}</div>
+                    <div className="text-sm opacity-80 truncate mt-1">{email}</div>
                   </div>
                 </div>
               </div>
 
-              <div className="p-4 space-y-4 text-sm">
+              <div className="p-8 space-y-6 max-h-[60vh] overflow-y-auto">
                 <div>
-                  <div className="flex items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <div className="flex items-center gap-2 mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     <FileText className="h-3.5 w-3.5" /> AI-generated profile summary
                   </div>
                   <p className="text-sm leading-relaxed text-foreground/90">
@@ -520,16 +525,16 @@ export default function Dashboard() {
                 </div>
 
                 <div>
-                  <div className="flex items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                    <Heart className="h-3.5 w-3.5 text-accent" /> Summary of preferences
+                  <div className="flex items-center gap-2 mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                    <Heart className="h-3.5 w-3.5 text-accent" /> Preferences
                     <span className="ml-auto text-[10px] font-normal">{profileInsights.preferences.length}</span>
                   </div>
                   {profileInsights.preferences.length === 0 ? (
-                    <p className="text-xs text-muted-foreground">No preferences captured yet.</p>
+                    <p className="text-sm text-muted-foreground">No preferences captured yet.</p>
                   ) : (
-                    <ul className="space-y-1.5">
+                    <ul className="space-y-2">
                       {profileInsights.preferences.slice(0, 5).map((m) => (
-                        <li key={m.id} className="text-xs leading-relaxed border-l-2 border-accent/40 pl-2">
+                        <li key={m.id} className="text-sm leading-relaxed border-l-2 border-accent/40 pl-3">
                           {m.content}
                         </li>
                       ))}
@@ -538,16 +543,16 @@ export default function Dashboard() {
                 </div>
 
                 <div>
-                  <div className="flex items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <div className="flex items-center gap-2 mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     <ShieldAlert className="h-3.5 w-3.5 text-destructive" /> Past objections
                     <span className="ml-auto text-[10px] font-normal">{profileInsights.objections.length}</span>
                   </div>
                   {profileInsights.objections.length === 0 ? (
-                    <p className="text-xs text-muted-foreground">No objections recorded.</p>
+                    <p className="text-sm text-muted-foreground">No objections recorded.</p>
                   ) : (
-                    <ul className="space-y-1.5">
+                    <ul className="space-y-2">
                       {profileInsights.objections.slice(0, 5).map((m) => (
-                        <li key={m.id} className="text-xs leading-relaxed border-l-2 border-destructive/40 pl-2">
+                        <li key={m.id} className="text-sm leading-relaxed border-l-2 border-destructive/40 pl-3">
                           {m.content}
                         </li>
                       ))}
@@ -556,16 +561,16 @@ export default function Dashboard() {
                 </div>
 
                 <div>
-                  <div className="flex items-center gap-2 mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                  <div className="flex items-center gap-2 mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
                     <Target className="h-3.5 w-3.5 text-primary" /> Purchase intent
                     <span className="ml-auto text-[10px] font-normal">{profileInsights.intent.length}</span>
                   </div>
                   {profileInsights.intent.length === 0 ? (
-                    <p className="text-xs text-muted-foreground">No purchase intent signals yet.</p>
+                    <p className="text-sm text-muted-foreground">No purchase intent signals yet.</p>
                   ) : (
-                    <ul className="space-y-1.5">
+                    <ul className="space-y-2">
                       {profileInsights.intent.slice(0, 5).map((m) => (
-                        <li key={m.id} className="text-xs leading-relaxed border-l-2 border-primary/40 pl-2">
+                        <li key={m.id} className="text-sm leading-relaxed border-l-2 border-primary/40 pl-3">
                           {m.content}
                         </li>
                       ))}
@@ -575,13 +580,13 @@ export default function Dashboard() {
 
                 <button
                   onClick={signOut}
-                  className="flex w-full items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm hover:bg-accent/10 transition-colors"
+                  className="flex w-full items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm hover:bg-accent/10 transition-colors"
                 >
                   <LogOut className="h-4 w-4" /> Sign out
                 </button>
               </div>
-            </PopoverContent>
-          </Popover>
+            </DialogContent>
+          </Dialog>
         </header>
 
         {section === "search" ? (
