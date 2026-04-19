@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* AssistIQ design system — modern AI SaaS, deep indigo + electric mint */
+
+@layer base {
+  :root {
+    --background: 240 20% 99%;
+    --foreground: 240 30% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 30% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 30% 10%;
+
+    --primary: 248 75% 58%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 258 90% 72%;
+
+    --secondary: 240 15% 96%;
+    --secondary-foreground: 240 30% 12%;
+
+    --muted: 240 15% 96%;
+    --muted-foreground: 240 10% 45%;
+
+    --accent: 162 80% 45%;
+    --accent-foreground: 240 30% 10%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 240 15% 90%;
+    --input: 240 15% 92%;
+    --ring: 248 75% 58%;
+
+    --radius: 0.85rem;
+
+    --gradient-hero: linear-gradient(135deg, hsl(248 75% 58%) 0%, hsl(258 90% 72%) 50%, hsl(162 80% 55%) 100%);
+    --gradient-mesh: radial-gradient(at 20% 20%, hsl(248 75% 58% / 0.18), transparent 50%),
+                     radial-gradient(at 80% 0%, hsl(258 90% 72% / 0.18), transparent 50%),
+                     radial-gradient(at 60% 90%, hsl(162 80% 55% / 0.12), transparent 50%);
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(240 20% 98%) 100%);
+
+    --shadow-glow: 0 20px 60px -20px hsl(248 75% 58% / 0.45);
+    --shadow-card: 0 4px 24px -8px hsl(240 30% 20% / 0.08);
+    --shadow-soft: 0 1px 3px hsl(240 30% 20% / 0.06);
+
+    --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+    --sidebar-background: 240 25% 8%;
+    --sidebar-foreground: 240 10% 85%;
+    --sidebar-primary: 248 75% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 25% 14%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 25% 16%;
+    --sidebar-ring: 248 75% 58%;
+  }
+
+  .dark {
+    --background: 240 25% 6%;
+    --foreground: 240 10% 96%;
+    --card: 240 25% 9%;
+    --card-foreground: 240 10% 96%;
+    --popover: 240 25% 9%;
+    --popover-foreground: 240 10% 96%;
+    --primary: 258 90% 72%;
+    --primary-foreground: 240 25% 6%;
+    --primary-glow: 248 75% 58%;
+    --secondary: 240 25% 12%;
+    --secondary-foreground: 240 10% 96%;
+    --muted: 240 25% 12%;
+    --muted-foreground: 240 10% 60%;
+    --accent: 162 80% 55%;
+    --accent-foreground: 240 25% 6%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 25% 16%;
+    --input: 240 25% 16%;
+    --ring: 258 90% 72%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+}
+
+@layer utilities {
+  .bg-hero { background: var(--gradient-hero); }
+  .bg-mesh { background: var(--gradient-mesh); }
+  .bg-card-grad { background: var(--gradient-card); }
+  .shadow-glow { box-shadow: var(--shadow-glow); }
+  .shadow-card { box-shadow: var(--shadow-card); }
+  .text-gradient {
+    background: var(--gradient-hero);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
